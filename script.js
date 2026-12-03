@@ -2,6 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   // CURRENT YEAR
+
   const year = document.getElementById("year");
 
   if (year) {
@@ -10,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // MOBILE NAVIGATION
+
   const menuButton = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
 
@@ -48,7 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // SCROLL REVEAL ANIMATIONS
+  // SCROLL REVEAL
+
   const revealElements = document.querySelectorAll(
     ".project-card, .skill-card, .section-heading, " +
     ".about-grid, .education-card, .contact-inner, " +
@@ -59,7 +62,10 @@ document.addEventListener("DOMContentLoaded", () => {
     "(prefers-reduced-motion: reduce)"
   );
 
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  if (
+    "IntersectionObserver" in window &&
+    !reducedMotion.matches
+  ) {
 
     revealElements.forEach(element => {
       element.classList.add("reveal");
@@ -93,98 +99,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // PROJECT CARD HOVER EFFECT
-  const projectCards = document.querySelectorAll(
-    ".project-card"
-  );
-
-  const finePointer = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-  );
-
-  if (finePointer.matches && !reducedMotion.matches) {
-
-    projectCards.forEach(card => {
-
-      card.addEventListener("mousemove", event => {
-
-        const rect = card.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = (centerY - y) / 100;
-        const rotateY = (x - centerX) / 100;
-
-        card.style.transform =
-          `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-      });
-
-      card.addEventListener("mouseleave", () => {
-
-        card.style.transform =
-          "perspective(1200px) rotateX(0deg) rotateY(0deg)";
-
-      });
-
-    });
-
-  }
-
-
-  // ACTIVE NAVIGATION LINKS
-  const sections = document.querySelectorAll(
-    "main section[id]"
-  );
-
-  const navigationLinks = document.querySelectorAll(
-    ".nav-links a[href^='#']"
-  );
-
-  if ("IntersectionObserver" in window) {
-
-    const sectionObserver = new IntersectionObserver(
-      entries => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            navigationLinks.forEach(link => {
-
-              link.classList.remove("active-link");
-
-              if (
-                link.getAttribute("href") ===
-                "#" + entry.target.id
-              ) {
-                link.classList.add("active-link");
-              }
-
-            });
-
-          }
-
-        });
-
-      },
-      {
-        rootMargin: "-25% 0px -65% 0px"
-      }
-    );
-
-    sections.forEach(section => {
-      sectionObserver.observe(section);
-    });
-
-  }
-
-
   // SCROLL PROGRESS INDICATOR
+
   const progressBar = document.createElement("div");
 
   progressBar.className = "scroll-progress";
@@ -219,28 +135,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
 
 
-  // EMAIL COPY ENHANCEMENT
-  const emailLink = document.querySelector(".email-link");
-
-  if (
-    emailLink &&
-    navigator.clipboard &&
-    window.isSecureContext
-  ) {
-
-    emailLink.addEventListener("click", async event => {
-
-      if (event.ctrlKey || event.metaKey) return;
-
-      // The normal mailto link remains the default action.
-      // Clipboard copying is available through the context menu.
-
-    });
-
-  }
-
-
   // CONSOLE MESSAGE
+
   console.log(
     "%cAdam Twam | Portfolio",
     "color: #818cff; font-size: 20px; font-weight: bold;"

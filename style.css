@@ -98,7 +98,7 @@ a {
 .nav-links a {
   color: #b7c1d4;
   font: 11px var(--mono);
-  transition: .25s;
+  transition: color .25s;
 }
 
 .nav-links a:hover {
@@ -178,11 +178,7 @@ a {
   min-height: 49px;
   padding: 0 20px;
   font: 11px var(--mono);
-  transition: .25s;
-}
-
-.button:hover {
-  transform: translateY(-3px);
+  transition: background .25s, border-color .25s;
 }
 
 .primary {
@@ -213,7 +209,7 @@ a {
   letter-spacing: .1em;
 }
 
-/* 3D HERO VISUAL */
+/* 3D VISUAL */
 
 .hero-visual {
   min-height: 470px;
@@ -281,29 +277,12 @@ a {
   backface-visibility: hidden;
 }
 
-.front {
-  transform: translateZ(85px);
-}
-
-.back {
-  transform: rotateY(180deg) translateZ(85px);
-}
-
-.right {
-  transform: rotateY(90deg) translateZ(85px);
-}
-
-.left {
-  transform: rotateY(-90deg) translateZ(85px);
-}
-
-.top {
-  transform: rotateX(90deg) translateZ(85px);
-}
-
-.bottom {
-  transform: rotateX(-90deg) translateZ(85px);
-}
+.front { transform: translateZ(85px); }
+.back { transform: rotateY(180deg) translateZ(85px); }
+.right { transform: rotateY(90deg) translateZ(85px); }
+.left { transform: rotateY(-90deg) translateZ(85px); }
+.top { transform: rotateX(90deg) translateZ(85px); }
+.bottom { transform: rotateX(-90deg) translateZ(85px); }
 
 @keyframes rotateCube {
   to {
@@ -362,7 +341,7 @@ a {
   letter-spacing: .13em;
 }
 
-/* TECHNOLOGY STRIP */
+/* STRIP */
 
 .tech-strip {
   border-block: 1px solid #ffffff12;
@@ -379,7 +358,7 @@ a {
   letter-spacing: .2em;
 }
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 
 .section {
   padding-block: 110px;
@@ -407,7 +386,7 @@ a {
   font-size: 14px;
 }
 
-/* PROJECTS */
+/* PROJECT CARDS - NO HOVER ANIMATION */
 
 .project-card {
   padding: clamp(22px, 4vw, 44px);
@@ -415,12 +394,13 @@ a {
   background: linear-gradient(145deg, #121a2a, #0d111b);
   border: 1px solid var(--line);
   border-radius: 16px;
-  transition: border-color .3s, transform .3s;
 }
 
 .project-card:hover {
-  border-color: #5865c5;
+  border-color: var(--line);
 }
+
+/* PROJECT CONTENT */
 
 .project-topline {
   display: flex;
@@ -479,7 +459,10 @@ a {
   color: white;
 }
 
+/* PROJECT IMAGES */
+
 .project-image {
+  width: 100%;
   overflow: hidden;
   border: 1px solid #38445b;
   border-radius: 9px;
@@ -490,11 +473,10 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform .6s;
-}
-
-.project-image:hover img {
-  transform: scale(1.025);
+  object-fit: contain;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
 
 .image-caption {
@@ -510,6 +492,8 @@ a {
 .image-caption span {
   color: var(--accent-light);
 }
+
+/* PROJECT DETAILS */
 
 .project-details {
   display: grid;
@@ -546,6 +530,8 @@ a {
   color: #74819a;
   font: 10px/1.7 var(--mono);
 }
+
+/* DESIGN CALLOUT */
 
 .design-callout {
   display: flex;
@@ -736,10 +722,35 @@ a {
   color: white;
 }
 
-/* RESPONSIVE DESIGN */
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 850px) {
-
   .hero {
     grid-template-columns: 1fr;
     padding-top: 75px;
@@ -752,11 +763,9 @@ a {
   .about-grid {
     gap: 35px;
   }
-
 }
 
 @media (max-width: 680px) {
-
   .container {
     width: calc(100% - 36px);
   }
@@ -815,29 +824,12 @@ a {
     height: 130px;
   }
 
-  .front {
-    transform: translateZ(65px);
-  }
-
-  .back {
-    transform: rotateY(180deg) translateZ(65px);
-  }
-
-  .right {
-    transform: rotateY(90deg) translateZ(65px);
-  }
-
-  .left {
-    transform: rotateY(-90deg) translateZ(65px);
-  }
-
-  .top {
-    transform: rotateX(90deg) translateZ(65px);
-  }
-
-  .bottom {
-    transform: rotateX(-90deg) translateZ(65px);
-  }
+  .front { transform: translateZ(65px); }
+  .back { transform: rotateY(180deg) translateZ(65px); }
+  .right { transform: rotateY(90deg) translateZ(65px); }
+  .left { transform: rotateY(-90deg) translateZ(65px); }
+  .top { transform: rotateX(90deg) translateZ(65px); }
+  .bottom { transform: rotateX(-90deg) translateZ(65px); }
 
   .terminal {
     width: 205px;
@@ -902,11 +894,9 @@ a {
   .footer {
     flex-wrap: wrap;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -916,4 +906,8 @@ a {
     transition-duration: .01ms !important;
   }
 
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
